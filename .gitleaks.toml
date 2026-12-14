@@ -1,0 +1,13 @@
+# Secret scanning (gitleaks, run in CI). The default rules, minus the fake values the
+# redaction tests use to prove secrets never reach logs.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake credentials in tests"
+regexes = [
+  '''GOCSPX-SuperSecretClientValue''',
+  '''GOCSPX-abc''',
+  '''dummy-secret''',
+  '''123456789012-abcdefghijklmnopqrstuvwxyz012345\.apps\.googleusercontent\.com''',
+]

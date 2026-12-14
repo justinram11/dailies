@@ -1,0 +1,38 @@
+[package]
+name = "dailies-ingest"
+description = "Volume detection, copy and verify, metadata extraction, DJI parsers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+dailies-core.workspace = true
+dailies-jobs.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+chrono-tz = "0.10"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+md-5 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Storage_FileSystem",
+  "Win32_System_Diagnostics_Debug",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

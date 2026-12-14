@@ -1,0 +1,208 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+/* The stage is pure black with no tint; it never grows taller than the window allows. */
+.viewer__stage {
+  position: relative;
+  background: var(--color-media-stage);
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: max(240px, calc(100vh - 260px));
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viewer__stage--portrait {
+  /* Portrait clips (1728×3072 originals, 1080×1920 proxies) sit pillarboxed in the same
+     16:9 stage so the panel layout does not jump between clips. */
+  background: var(--color-media-stage);
+}
+/* The <video> is the texture source; the canvas on top shows the graded frame. The video
+   stays laid out at full size underneath so the browser never treats it as hidden. */
+.viewer__video,
+.viewer__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.viewer__video {
+  pointer-events: none;
+}
+.viewer__canvas {
+  cursor: pointer;
+}
+.viewer__message {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 44ch;
+  padding: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  pointer-events: none;
+}
+.viewer__message-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+.viewer__message--error {
+  position: absolute;
+  inset: auto var(--space-4) var(--space-4) var(--space-4);
+  max-width: none;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-scrim);
+  color: var(--color-error);
+  text-align: left;
+  align-items: flex-start;
+  user-select: text;
+  pointer-events: auto;
+}
+.viewer__badges {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+/* Shown for a moment whenever the picture mode changes (L, V, or the switch). */
+.viewer__flash {
+  position: absolute;
+  top: 78%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-scrim);
+  color: var(--color-text-on-media);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: viewer-flash var(--duration-slow) ease-out;
+}
+@keyframes viewer-flash {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.viewer__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.viewer__controls--secondary {
+  font-size: var(--font-size-sm);
+  row-gap: var(--space-3);
+}
+.viewer__play {
+  min-width: 64px;
+}
+.viewer__scrub {
+  flex: 1;
+  min-width: 120px;
+}
+.viewer__time {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  min-width: 118px;
+  text-align: right;
+  white-space: nowrap;
+}
+.viewer__time-total {
+  color: var(--color-text-faint);
+}
+.viewer__label {
+  color: var(--color-text-muted);
+}
+/* Log | Rec.709: a two-part switch; the lit half is what the stage shows. */
+.viewer__mode {
+  display: flex;
+  align-items: center;
+}
+.viewer__mode button {
+  min-width: 64px;
+  border-radius: 0;
+  color: var(--color-text-muted);
+}
+.viewer__mode button:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.viewer__mode button:nth-child(2) {
+  margin-left: -1px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.viewer__mode button:disabled {
+  color: var(--color-text-faint);
+}
+.viewer__mode button[aria-pressed="true"],
+.viewer__mode button[aria-pressed="true"]:hover:not(:disabled) {
+  position: relative;
+  z-index: 1;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: var(--font-weight-bold);
+}
+.viewer__mode button:focus-visible {
+  position: relative;
+  z-index: 2;
+}
+.viewer__mode kbd {
+  margin-left: var(--space-3);
+}
+.viewer__mode-fixed {
+  color: var(--color-text-muted);
+  line-height: var(--control-height);
+}
+.viewer__look {
+  text-transform: capitalize;
+}
+/* A little extra room between control groups (no rule: it would dangle when they wrap). */
+.viewer__sep {
+  width: var(--space-2);
+}
+.viewer__exposure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.viewer__exposure-value {
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.viewer__exposure input {
+  width: 110px;
+}
+.viewer__lut {
+  flex: 1 1 80px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--color-text-faint);
+}

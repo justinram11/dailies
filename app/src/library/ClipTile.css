@@ -1,0 +1,141 @@
+.clip-tile {
+  display: flex;
+  flex-direction: column;
+  width: var(--tile-w, var(--grid-tile-width));
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  /* Selection is drawn outside the picture so it never covers footage. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    outline-color var(--duration-fast),
+    background-color var(--duration-fast);
+}
+.clip-tile:hover {
+  background: var(--color-surface-raised);
+  outline-color: var(--color-surface-raised);
+}
+.clip-tile--selected,
+.clip-tile--selected:hover {
+  background: var(--color-selected);
+  outline-color: var(--color-accent-border);
+}
+/* Keyboard focus is in the grid: the selected tile is where the arrow keys act. */
+.library-grid:focus-visible .clip-tile--selected {
+  outline-color: var(--color-focus);
+  box-shadow: 0 0 0 6px var(--color-accent-soft);
+}
+.clip-tile__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-media-well);
+}
+.clip-tile__badges {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-height: 18px;
+  overflow: hidden;
+}
+.clip-tile__duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+.clip-tile__scrubbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-overlay);
+}
+.clip-tile__scrubpos {
+  height: 100%;
+  background: var(--color-text-on-media);
+}
+.clip-tile__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  height: var(--grid-tile-meta-height);
+  box-sizing: border-box;
+  color: var(--color-text-muted);
+}
+.clip-tile__time {
+  font-variant-numeric: tabular-nums;
+}
+.clip-tile--selected .clip-tile__time {
+  color: var(--color-text);
+}
+.clip-tile__people {
+  display: flex;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-surface-active);
+  color: var(--color-text);
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+}
+.clip-tile__backup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.clip-tile__backup-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clip-tile__backup-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-text-faint);
+}
+.clip-tile__backup--backed_up .clip-tile__backup-dot {
+  background: var(--color-ok);
+  border-color: var(--color-ok);
+}
+.clip-tile__backup--partial .clip-tile__backup-dot {
+  background: linear-gradient(90deg, var(--color-warn) 50%, transparent 50%);
+  border-color: var(--color-warn);
+}
+.clip-tile__backup--pending .clip-tile__backup-dot {
+  border-color: var(--color-warn);
+}
+.clip-tile__backup--off .clip-tile__backup-dot {
+  border-style: dotted;
+}
+
+/* P9-T4: original evicted (in the backup only). */
+.badge--cloud {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  color: var(--color-accent-strong);
+}

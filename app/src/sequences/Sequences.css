@@ -1,0 +1,382 @@
+/* Sequences (P11-T1; M8 design pass): the list of sequences on the left, the cut list and
+   its outputs on the right (docs/plan/phase-3-ui-notes.md, "Sequences UI"). */
+.sequences {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+.sequences__list {
+  flex: none;
+  width: var(--day-list-width);
+  box-sizing: border-box;
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+.sequences__list ul,
+.sequences__outputs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sequences__new {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.sequences__new input {
+  flex: 1;
+  min-width: 0;
+}
+.sequences__hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+.sequences__skeleton {
+  height: 44px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+}
+.sequences__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  height: auto;
+  padding: var(--space-3);
+  margin-bottom: var(--space-1);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  text-align: left;
+  white-space: normal;
+}
+.sequences__item[aria-current="true"] {
+  background: var(--color-selected);
+  border-color: var(--color-accent-border);
+}
+.sequences__title {
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.sequences__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.sequences__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-5) var(--page-padding) var(--space-8);
+  overflow-y: auto;
+  container-type: inline-size;
+}
+.sequences__main > * {
+  width: 100%;
+  max-width: var(--content-max-width);
+  box-sizing: border-box;
+}
+.sequences__error {
+  margin-bottom: var(--space-4);
+}
+.sequences__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.sequences__head h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* Uppercase section labels, as on People and Recently deleted. */
+.sequences__label {
+  margin: var(--space-7) 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-muted);
+}
+.sequences__empty {
+  flex: none;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* The cut list */
+.sequences__table {
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+.sequences__table th {
+  text-align: left;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+.sequences__table td {
+  height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+.sequences__table tbody tr {
+  outline-offset: -2px;
+  transition: background-color var(--duration-fast);
+}
+.sequences__table tbody tr:hover {
+  background: var(--color-surface);
+}
+.sequences__table tbody tr:focus-visible,
+.sequences__table tbody tr:focus-within {
+  background: var(--color-selected);
+}
+.sequences__table tbody .sequences__row--editing {
+  background: var(--color-surface-raised);
+}
+.sequences__table .sequences__num {
+  width: 1%;
+  padding-right: 0;
+  text-align: right;
+}
+/* Timecodes: mono and right-aligned, so the digits line up down the column. */
+.sequences__table .sequences__tc {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+.sequences__table td.sequences__tc {
+  font-family: var(--font-mono);
+}
+.sequences__table input[type="number"] {
+  width: 76px;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+.sequences__table input[aria-invalid="true"] {
+  border-color: var(--color-warn);
+}
+.sequences__table td.sequences__problem {
+  font-family: var(--font-ui);
+  color: var(--color-warn);
+  white-space: normal;
+  min-width: 9em;
+}
+.sequences__clip-cell {
+  min-width: 0;
+}
+.sequences__clip {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.sequences__clip:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+}
+.sequences__note {
+  font-size: var(--font-size-xs);
+}
+/* Which part of the clip the item uses. */
+.sequences__col-range {
+  width: 22%;
+  min-width: 150px;
+}
+.sequences__range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.sequences__range-track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-active);
+  overflow: hidden;
+}
+.sequences__range-used {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+.sequences__range-of {
+  flex: none;
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+.sequences__actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+.sequences__actions button {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-3);
+}
+.sequences__actions .sequences__move {
+  width: var(--control-height);
+  padding: 0;
+}
+.sequences__remove.button--quiet:hover:not(:disabled) {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+}
+.sequences__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-xs);
+}
+
+/* Export and render */
+.sequences__dir {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.sequences__dir input {
+  flex: 1;
+  min-width: 0;
+  max-width: 64ch;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+.sequences__make {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+.sequences__card {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.sequences__card h3 {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+.sequences__card p {
+  margin: var(--space-1) 0 var(--space-4);
+  font-size: var(--font-size-sm);
+}
+.sequences__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+.sequences__buttons button {
+  margin-right: calc(-1 * var(--space-2));
+}
+.sequences__buttons .sequences__render {
+  margin-left: auto;
+  margin-right: 0;
+}
+.sequences__fade {
+  width: 60px;
+}
+
+/* Recent outputs */
+.sequences__outputs {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.sequences__outputs li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+.sequences__outputs li + li {
+  border-top: 1px solid var(--color-border);
+}
+.sequences__kind {
+  flex: none;
+  width: 60px;
+  font-weight: var(--font-weight-medium);
+}
+.sequences__progress {
+  flex: 1;
+  max-width: 320px;
+}
+.sequences__done {
+  flex: none;
+  color: var(--color-ok);
+}
+.sequences__failed {
+  color: var(--color-error);
+  user-select: text;
+}
+.sequences__path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  user-select: text;
+}
+
+/* Less room: drop the columns that can be worked out from the others. */
+@container (max-width: 860px) {
+  .sequences__col-at {
+    display: none;
+  }
+}
+@container (max-width: 720px) {
+  .sequences__col-range {
+    display: none;
+  }
+}
+@container (max-width: 520px) {
+  .sequences__col-length {
+    display: none;
+  }
+  .sequences__table th,
+  .sequences__table td {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+  .sequences__actions button {
+    margin-left: 0;
+  }
+}
+/* A narrow window: the list goes on top. */
+@media (max-width: 700px) {
+  .sequences {
+    flex-direction: column;
+  }
+  .sequences__list {
+    width: auto;
+    max-height: 30%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+.sequences .empty-state__hint {
+  max-width: 62ch;
+}

@@ -1,0 +1,86 @@
+{
+  "_comment": "Sidecars bundled by the Windows installer (P10-T1). Every archive is pinned by version, official URL and SHA-256 (from the project's own published checksum: GitHub release asset digests, rclone's SHA256SUMS, exiftool.org/checksums.txt). scripts/fetch-sidecars.ps1 downloads, verifies and unpacks them into app/src-tauri/sidecars/ (gitignored). Nothing here is committed as a binary.",
+  "windows-x64": [
+    {
+      "id": "ffmpeg",
+      "version": "9.0.2 (Gyan full build)",
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-full_build.zip",
+      "sha256": "759d0a9831c436a0eb331ad36f236c06cb04aaa0005da46571f0e9d3d9206f6b",
+      "licence": "GPL-3.0 (FFmpeg built with GPL libraries); source: https://ffmpeg.org, build: https://www.gyan.dev/ffmpeg/builds/",
+      "files": [
+        { "from": "ffmpeg-9.0.2-full_build/bin/ffmpeg.exe", "to": "ffmpeg.exe" },
+        { "from": "ffmpeg-9.0.2-full_build/bin/ffprobe.exe", "to": "ffprobe.exe" },
+        { "from": "ffmpeg-9.0.2-full_build/LICENSE", "to": "LICENSES/ffmpeg-LICENSE.txt" }
+      ]
+    },
+    {
+      "id": "exiftool",
+      "version": "13.64",
+      "url": "https://exiftool.org/exiftool-13.64_64.zip",
+      "fallback_url": "https://sourceforge.net/projects/exiftool/files/exiftool-13.64_64.zip/download",
+      "sha256": "72c29c44d1e860eebcaefa71692d979af9858fe9a6d7d791a5e7f1dac77804af",
+      "licence": "Perl (Artistic or GPL-1.0+); https://exiftool.org",
+      "files": [
+        { "from": "exiftool-13.64_64/exiftool(-k).exe", "to": "exiftool.exe" },
+        { "from": "exiftool-13.64_64/exiftool_files", "to": "exiftool_files" }
+      ]
+    },
+    {
+      "id": "rclone",
+      "version": "1.76.0",
+      "url": "https://downloads.rclone.org/v1.76.0/rclone-v1.76.0-windows-amd64.zip",
+      "sha256": "8b4fd2737ade4e70c057ef4a49deb7cffe94b0fb9d7587c189d149823f21a1dc",
+      "licence": "MIT; https://rclone.org",
+      "files": [
+        { "from": "rclone-v1.76.0-windows-amd64/rclone.exe", "to": "rclone.exe" },
+        { "from": "rclone-v1.76.0-windows-amd64/README.txt", "to": "LICENSES/rclone-README.txt" }
+      ]
+    },
+    {
+      "id": "llama.cpp",
+      "version": "b12686 (Vulkan)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12686/llama-b12686-bin-win-vulkan-x64.zip",
+      "sha256": "c6e65326dc4a529a1ba75ec66130bf493311b3c26ce0e07cf7529b927fb75529",
+      "licence": "MIT; https://github.com/ggml-org/llama.cpp",
+      "files": [
+        { "from": "llama-server.exe", "to": "llama/llama-server.exe" },
+        { "from": "*.dll", "to": "llama/" },
+        { "from": "LICENSE-LLVM-OpenMP", "to": "LICENSES/llvm-openmp-LICENSE.txt", "optional": true }
+      ]
+    },
+    {
+      "id": "whisper.cpp-cpu",
+      "version": "1.9.6 (release b5907, official CPU build; used only when no Vulkan build is given)",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+      "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+      "licence": "MIT; https://github.com/ggml-org/whisper.cpp",
+      "role": "whisper-fallback",
+      "files": [
+        { "from": "Release/whisper-server.exe", "to": "whisper/whisper-server.exe" },
+        { "from": "Release/whisper-cli.exe", "to": "whisper/whisper-cli.exe" },
+        { "from": "Release/*.dll", "to": "whisper/" }
+      ]
+    },
+    {
+      "id": "whisper.cpp-src",
+      "version": "1.9.6 source (built with -DGGML_VULKAN=ON; no official Vulkan Windows build exists)",
+      "url": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz",
+      "sha256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+      "licence": "MIT",
+      "role": "whisper-source",
+      "files": []
+    },
+    {
+      "id": "sherpa-onnx",
+      "version": "2.0.3 (shared C API, bundles onnxruntime 1.28.2)",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-v2.0.3-win-x64-shared-MD-Release-no-tts-lib.tar.bz2",
+      "sha256": "ebf6e870716c0a733b73048acff8efdd7d45febad8c7f06723e028194f09f045",
+      "licence": "Apache-2.0 (sherpa-onnx), MIT (onnxruntime)",
+      "files": [
+        { "from": "sherpa-onnx-v2.0.3-win-x64-shared-MD-Release-no-tts-lib/lib/sherpa-onnx-c-api.dll", "to": "sherpa/sherpa-onnx-c-api.dll" },
+        { "from": "sherpa-onnx-v2.0.3-win-x64-shared-MD-Release-no-tts-lib/lib/onnxruntime.dll", "to": "sherpa/onnxruntime.dll" },
+        { "from": "sherpa-onnx-v2.0.3-win-x64-shared-MD-Release-no-tts-lib/lib/onnxruntime_providers_shared.dll", "to": "sherpa/onnxruntime_providers_shared.dll" }
+      ]
+    }
+  ]
+}

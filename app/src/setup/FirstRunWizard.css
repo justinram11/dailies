@@ -1,0 +1,297 @@
+/* First-run wizard (P10-T1; M7 design pass): a modal with a step list, one step at a time,
+   and a footer that always holds the way on and the way out (phase-3-ui-notes.md,
+   "First-run wizard"). */
+.wizard {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: rgb(0 0 0 / 72%);
+}
+.wizard__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  /* A steady size, so the footer buttons don't move from step to step. */
+  height: min(720px, 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-popover);
+  user-select: text;
+}
+.wizard__header {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  user-select: none;
+}
+.wizard__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.wizard__title h1 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+.wizard__title .muted {
+  font-size: var(--font-size-sm);
+}
+.wizard__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: 0;
+}
+.wizard__step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+.wizard__step:hover:not(:disabled) {
+  color: var(--color-text);
+}
+.wizard__num {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-surface-active);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.wizard__steps-done .wizard__num {
+  background: rgb(76 195 138 / 18%);
+  color: var(--color-ok);
+}
+.wizard__steps li[aria-current="step"] .wizard__step {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+.wizard__steps li[aria-current="step"]:not(.wizard__steps-done) .wizard__num {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: var(--font-weight-bold);
+}
+.wizard__body {
+  --models-scroll-pad: var(--space-6);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+.wizard__body section {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+.wizard__body h2 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+.wizard__body p,
+.wizard__body .models {
+  margin: 0;
+}
+.wizard__lead {
+  max-width: 72ch;
+  margin-top: calc(-1 * var(--space-3)) !important;
+}
+.wizard__optional {
+  margin-left: var(--space-3);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  line-height: 20px;
+  vertical-align: 2px;
+}
+.wizard__field {
+  display: grid;
+  gap: var(--space-3);
+}
+.wizard__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.wizard__hint {
+  font-size: var(--font-size-sm);
+}
+.wizard__ok {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-3);
+  color: var(--color-ok);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+.wizard__howto {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-6);
+}
+.wizard__howto li::marker {
+  color: var(--color-text-faint);
+}
+.wizard__note,
+.wizard__later {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.wizard__note .icon {
+  margin-top: 1px;
+  color: var(--color-text-muted);
+}
+.wizard__later {
+  display: grid;
+  gap: var(--space-2);
+}
+.wizard__summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.wizard__summary li {
+  display: grid;
+  grid-template-columns: 22px 72px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  box-sizing: border-box;
+}
+.wizard__summary li + li {
+  border-top: 1px solid var(--color-border);
+}
+.wizard__summary-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(76 195 138 / 16%);
+  color: var(--color-ok);
+}
+.wizard__summary-todo .wizard__summary-icon {
+  background: transparent;
+  color: var(--color-warn);
+}
+.wizard__summary .settings__mono {
+  overflow-wrap: anywhere;
+}
+.wizard__autostart {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.wizard__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  user-select: none;
+}
+.wizard__footer .button--primary {
+  min-width: 88px;
+}
+.wizard__spacer {
+  flex: 1;
+}
+.wizard__bg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+.wizard__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: wizard-pulse 1.6s ease-in-out infinite;
+}
+@keyframes wizard-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wizard__pulse {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wizard {
+    padding: 0;
+  }
+  .wizard__panel {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+  }
+  .wizard__header,
+  .wizard__footer {
+    padding-left: var(--page-padding);
+    padding-right: var(--page-padding);
+  }
+  .wizard__body {
+    padding: var(--space-5) var(--page-padding);
+  }
+  .wizard__steps {
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+  /* Numbers only, except the step you are on. */
+  .wizard__step {
+    padding: 0 var(--space-2);
+  }
+  .wizard__steps li:not([aria-current="step"]) .wizard__step-name {
+    display: none;
+  }
+  .wizard__steps li[aria-current="step"] .wizard__step {
+    padding-right: var(--space-4);
+  }
+  .wizard__summary li {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+  }
+  .wizard__summary li > :nth-child(3) {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .wizard__bg {
+    display: none;
+  }
+}

@@ -1,0 +1,30 @@
+[package]
+name = "dailies-core"
+description = "Domain types, DB schema and migrations, library layout, config, sidecars"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+directories.workspace = true
+tracing.workspace = true
+rand = "0.9"
+chrono.workspace = true
+sqlx.workspace = true
+libsqlite3-sys.workspace = true
+sqlite-vec.workspace = true
+tokio.workspace = true
+reqwest = { workspace = true, features = ["native-tls"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

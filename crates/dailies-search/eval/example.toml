@@ -1,0 +1,29 @@
+# Example retrieval eval: the format `dailiesd search-eval <file>` reads.
+# Copy this file, write 20-30 queries you would really type about your own footage, and
+# point each at the clip (and moment) you expect to find.
+#
+# `clip` is a substring of the file name; `t` (s) must fall in the moment (± 2 s);
+# `range = [a, b]` must overlap it; neither = any moment of the clip. Any target counts.
+# `kind`: said = spoken words, seen = what is visible, both, filter = with structured filters.
+
+today = "2026-01-02"
+
+[[query]]
+q = "testing the microphone"
+kind = "said"
+expect = [{ clip = "0003", t = 2.0 }]
+
+[[query]]
+q = "a dog running on the beach"
+kind = "seen"
+expect = [{ clip = "0007" }]
+
+[[query]]
+q = "sunset over the water"
+kind = "seen"
+expect = [{ clip = "0012", range = [4.0, 10.0] }]
+
+[[query]]
+q = "happy birthday"
+kind = "both"
+expect = [{ clip = "0021" }]

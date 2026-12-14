@@ -1,0 +1,4 @@
+# The fake card reproduces camera files, including the camera index (*.db) that the
+# repo-wide ignore rules would otherwise drop.
+!*
+!**/*

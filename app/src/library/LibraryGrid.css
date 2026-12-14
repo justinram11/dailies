@@ -1,0 +1,47 @@
+.library-grid {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  outline: none;
+  contain: strict;
+}
+/* Focus with nothing selected yet (or the selection scrolled away): mark the grid. */
+.library-grid:focus-visible:not(:has(.clip-tile--selected)) {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+.library-grid__canvas {
+  position: relative;
+  width: 100%;
+}
+.library-grid__day,
+.library-grid__row {
+  position: absolute;
+  left: var(--space-5);
+  right: var(--space-5);
+}
+.library-grid__day {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.library-grid__day-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.library-grid__day-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.library-grid__row {
+  display: flex;
+  gap: var(--grid-gap);
+}

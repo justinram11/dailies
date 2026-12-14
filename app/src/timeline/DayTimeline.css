@@ -1,0 +1,238 @@
+.day-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.day-timeline__summary {
+  /* A readable measure: the summary is two or three sentences. */
+  max-width: 76ch;
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  user-select: text;
+}
+.day-timeline__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  font-size: var(--font-size-sm);
+}
+.day-timeline__stats {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.day-timeline__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-right: auto;
+  color: var(--color-text-muted);
+}
+/* Legend key: the same coloured edge the clip blocks carry. */
+.day-timeline__key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 1px;
+  vertical-align: middle;
+  background: var(--color-profile-unknown);
+}
+.day-timeline__key--dlog::before {
+  background: var(--color-profile-dlog);
+}
+.day-timeline__key--dlog2::before {
+  background: var(--color-profile-dlog2);
+}
+.day-timeline__key--hlg::before {
+  background: var(--color-profile-hlg);
+}
+.day-timeline__key--rec709::before {
+  background: var(--color-profile-rec709);
+}
+.day-timeline__zoom {
+  display: flex;
+}
+.day-timeline__zoom button {
+  min-width: var(--control-height);
+  padding: 0 var(--space-3);
+  margin-left: -1px;
+  border-radius: 0;
+}
+.day-timeline__zoom button:first-child {
+  margin-left: 0;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.day-timeline__zoom button:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.day-timeline__zoom button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+.day-timeline__zoom .day-timeline__zoom-level {
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.day-timeline__zoom .day-timeline__zoom-level:disabled {
+  color: var(--color-text-muted);
+}
+.day-timeline__scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.day-timeline__track {
+  position: relative;
+  min-height: calc(
+    var(--timeline-axis-height) + var(--lanes) * var(--timeline-lane-height) + var(--space-6)
+  );
+}
+.day-timeline__axis {
+  position: relative;
+  height: var(--timeline-axis-height);
+  border-bottom: 1px solid var(--color-border);
+}
+.day-timeline__tick {
+  position: absolute;
+  top: 5px;
+  transform: translateX(-50%);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.day-timeline__lanes {
+  position: relative;
+  height: calc(var(--lanes) * var(--timeline-lane-height) + var(--space-6));
+}
+.day-timeline__gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-timeline-grid);
+}
+.day-timeline__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--color-timeline-event);
+  border-left: 2px solid var(--color-profile-dlog);
+}
+.day-timeline__band-title {
+  position: absolute;
+  bottom: var(--space-1);
+  left: var(--space-2);
+  /* Never runs into the next event's band. */
+  max-width: calc(100% - var(--space-3));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+/* The gap label sits mid-height (no clip is ever inside a gap), clear of the event title
+   on the bottom edge. */
+.day-timeline__gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-faint);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    var(--color-timeline-grid) 7px 8px
+  );
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* Clip blocks are neutral; the bottom edge carries the colour profile. */
+.day-timeline__clip {
+  position: absolute;
+  top: calc(var(--space-3) + var(--lane) * var(--timeline-lane-height));
+  height: calc(var(--timeline-lane-height) - var(--space-2));
+  min-height: 0;
+  padding: 0 var(--space-2) 3px;
+  border: none;
+  border-radius: 2px;
+  background: var(--color-timeline-clip);
+  box-shadow: inset 0 -3px 0 var(--color-profile-unknown);
+  color: var(--color-text);
+  overflow: hidden;
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.day-timeline__clip:hover:not(:disabled),
+.day-timeline__clip:focus-visible {
+  background: var(--color-timeline-clip-hover);
+  z-index: 1;
+}
+.day-timeline__clip--dlog {
+  box-shadow: inset 0 -3px 0 var(--color-profile-dlog);
+}
+.day-timeline__clip--dlog2 {
+  box-shadow: inset 0 -3px 0 var(--color-profile-dlog2);
+}
+.day-timeline__clip--hlg {
+  box-shadow: inset 0 -3px 0 var(--color-profile-hlg);
+}
+.day-timeline__clip--rec709 {
+  box-shadow: inset 0 -3px 0 var(--color-profile-rec709);
+}
+.day-timeline__clip-label {
+  white-space: nowrap;
+}
+.day-timeline__hover {
+  position: fixed;
+  z-index: 10;
+  width: 260px;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-popover);
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-size: var(--font-size-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.day-timeline__hover--above {
+  transform: translate(-50%, -100%);
+}
+.day-timeline__hover-thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+.day-timeline__hover-title {
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.day-timeline__hover-name {
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.day-timeline__hover-caption {
+  font-style: italic;
+}
+.day-timeline__hover-none {
+  color: var(--color-text-faint);
+}

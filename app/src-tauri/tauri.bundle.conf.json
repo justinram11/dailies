@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Dailies",
+    "category": "Video",
+    "shortDescription": "Your footage, copied, backed up and searchable, on your own computer",
+    "resources": {
+      "sidecars/": "sidecars/",
+      "sidecars-bin/dailiesd.exe": "dailiesd.exe",
+      "sidecars-bin/dailies-mcp-stdio.exe": "dailies-mcp-stdio.exe"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      },
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true }
+    }
+  }
+}

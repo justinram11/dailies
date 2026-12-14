@@ -1,0 +1,117 @@
+/* Design tokens (P3, M2 design pass). Every colour, spacing step, radius and type size used
+   by the components comes from here, so a visual change edits this file (and the component
+   CSS files that consume these names). Dark-first: footage reads best on a dark surround.
+   Every grey is a true neutral (R = G = B), so the chrome never tints the eye's white point
+   next to footage; colour is kept for state (accent, ok/warn/error) and the profile dots. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (neutral greys only) */
+  --color-bg: #141414;
+  --color-surface: #1c1c1c;
+  --color-surface-raised: #262626;
+  --color-surface-hover: #303030;
+  --color-surface-active: #3a3a3a;
+  --color-border: #2e2e2e;
+  --color-border-strong: #474747;
+  /* Behind imagery: the tile well and the viewer stage. */
+  --color-media-well: #0b0b0b;
+  --color-media-stage: #000;
+  /* Text chips on top of imagery. */
+  --color-scrim: rgb(0 0 0 / 66%);
+  --color-overlay: rgb(0 0 0 / 55%);
+
+  /* Text (contrast on --color-bg: 14.6, 7.6, 5.0) */
+  --color-text: #e8e8e8;
+  --color-text-muted: #a6a6a6;
+  --color-text-faint: #858585;
+  --color-text-on-media: #f2f2f2;
+
+  /* Accent and states */
+  --color-accent: #4c9dff;
+  --color-accent-strong: #8cc0ff;
+  --color-accent-soft: rgb(76 157 255 / 16%);
+  --color-accent-border: rgb(76 157 255 / 55%);
+  --color-accent-contrast: #0b1320;
+  --color-focus: #6cb0ff;
+  --color-selected: rgb(76 157 255 / 14%);
+  --color-ok: #4cc38a;
+  --color-warn: #e6b450;
+  --color-error: #f07070;
+  --color-error-soft: rgb(240 112 112 / 12%);
+
+  /* Colour-profile dots (D19 names) */
+  --color-profile-dlog: #c08cff;
+  --color-profile-dlog2: #8ca4ff;
+  --color-profile-hlg: #ffb36b;
+  --color-profile-rec709: #7fd3c8;
+  --color-profile-unknown: #8f8f8f;
+
+  /* Timeline */
+  --color-timeline-clip: #4a4a4a;
+  --color-timeline-clip-hover: #636363;
+  --color-timeline-event: rgb(192 140 255 / 14%);
+  --color-timeline-grid: #272727;
+
+  /* Spacing scale */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 15px;
+  --font-size-xl: 18px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.45;
+  /* Small caps-style section labels */
+  --letter-spacing-label: 0.06em;
+
+  /* Elevation */
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 55%), 0 0 0 1px rgb(0 0 0 / 40%);
+
+  /* Layout */
+  --header-height: 44px;
+  --control-height: 28px;
+  --page-padding: var(--space-5);
+  /* Minimum tile width: the grid widens tiles to fill each row. */
+  --grid-tile-width: 232px;
+  --grid-tile-meta-height: 28px;
+  --grid-gap: 10px;
+  --grid-day-header-height: 40px;
+  --detail-panel-width: 360px;
+  --day-list-width: 216px;
+  --timeline-lane-height: 34px;
+  --timeline-axis-height: 26px;
+  --content-max-width: 1100px;
+
+  /* Motion */
+  --duration-fast: 90ms;
+  --duration-normal: 160ms;
+  --duration-slow: 900ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}

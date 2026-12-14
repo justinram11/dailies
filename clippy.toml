@@ -1,0 +1,2 @@
+# Workspace clippy settings. CI runs `cargo clippy --workspace --all-targets -- -D warnings`.
+too-many-arguments-threshold = 9

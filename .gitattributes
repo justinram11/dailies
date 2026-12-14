@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.cube text eol=lf
+# The synthetic card must stay byte-exact.
+crates/dailies-ingest/tests/fixtures/fake-card/** binary

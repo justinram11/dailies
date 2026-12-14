@@ -1,0 +1,39 @@
+[package]
+name = "dailies-ai"
+description = "llama-server and whisper clients, sherpa-onnx (VAD, diarization), ONNX pipelines, prompt templates"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+dailies-core.workspace = true
+dailies-jobs.workspace = true
+dailies-media.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+reqwest = { workspace = true, features = ["multipart"] }
+libloading = "0.8"
+chrono.workspace = true
+toml.workspace = true
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+# ONNX Runtime loaded at run time from the same onnxruntime library sherpa-onnx uses (D40).
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-28"] }
+tokenizers = { version = "0.22", default-features = false, features = ["fancy-regex"] }
+# Only for the fake OpenAI server tests use (`fake`).
+axum.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+directories.workspace = true
+dailies-ingest.workspace = true
+
+
+[lints]
+workspace = true

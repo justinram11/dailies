@@ -1,0 +1,27 @@
+# Example people test set: the format `dailiesd people-eval <labels.toml>` reads.
+# See crates/dailies-ai/src/faces/eval.rs for every field. Copy this file, label a few
+# clips from your own library by eye, and run the eval to tune the face and voice
+# thresholds on your footage.
+
+name = "example"
+
+[[person]]
+key = "alex"
+name = "Alex"
+
+[[person]]
+key = "operator"
+name = "Operator"
+operator = true
+
+[[clip]]
+file = "DJI_20260101100000_0001_D.MP4"
+complete = true
+visible = [
+  { who = "alex", t0 = 0.0, t1 = 6.5, box = [0.3, 0.2, 0.6, 0.7] },
+  { who = "stranger", t0 = 2.0, t1 = 4.0, tags = ["background"] },
+]
+speaking = [
+  { who = "operator", t0 = 1.0, t1 = 2.5 },
+  { who = "alex", t0 = 3.0, t1 = 5.0 },
+]

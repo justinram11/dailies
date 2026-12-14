@@ -1,0 +1,247 @@
+﻿[
+    {
+        "voice":  "david",
+        "n":  0,
+        "file":  "david-0.flac",
+        "duration":  4.18,
+        "text":  "Okay, we are rolling, say hello to the camera."
+    },
+    {
+        "voice":  "david",
+        "n":  1,
+        "file":  "david-1.flac",
+        "duration":  3.82,
+        "text":  "Look over there, the boat is coming into the harbour."
+    },
+    {
+        "voice":  "david",
+        "n":  2,
+        "file":  "david-2.flac",
+        "duration":  3.31,
+        "text":  "I think we should head back before it gets dark."
+    },
+    {
+        "voice":  "david",
+        "n":  3,
+        "file":  "david-3.flac",
+        "duration":  3.635,
+        "text":  "Can you hold this for a second while I check the battery?"
+    },
+    {
+        "voice":  "david",
+        "n":  4,
+        "file":  "david-4.flac",
+        "duration":  3.865,
+        "text":  "That was a great shot, let us do one more take."
+    },
+    {
+        "voice":  "david",
+        "n":  5,
+        "file":  "david-5.flac",
+        "duration":  3.83,
+        "text":  "Wait, I need to change the memory card first."
+    },
+    {
+        "voice":  "david",
+        "n":  6,
+        "file":  "david-6.flac",
+        "duration":  3.44,
+        "text":  "Everybody squeeze in so I can get the whole group."
+    },
+    {
+        "voice":  "zira",
+        "n":  0,
+        "file":  "zira-0.flac",
+        "duration":  3.405,
+        "text":  "The kids have been asking about the museum all week."
+    },
+    {
+        "voice":  "zira",
+        "n":  1,
+        "file":  "zira-1.flac",
+        "duration":  3.655,
+        "text":  "I packed extra socks because the grass will be wet."
+    },
+    {
+        "voice":  "zira",
+        "n":  2,
+        "file":  "zira-2.flac",
+        "duration":  3.425,
+        "text":  "Do you remember where we parked the car this morning?"
+    },
+    {
+        "voice":  "zira",
+        "n":  3,
+        "file":  "zira-3.flac",
+        "duration":  3.685,
+        "text":  "My sister is coming over for dinner on Friday night."
+    },
+    {
+        "voice":  "zira",
+        "n":  4,
+        "file":  "zira-4.flac",
+        "duration":  3.08,
+        "text":  "Let me know when you want to stop for coffee."
+    },
+    {
+        "voice":  "zira",
+        "n":  5,
+        "file":  "zira-5.flac",
+        "duration":  3.62,
+        "text":  "The bakery on the corner closes early on Sundays."
+    },
+    {
+        "voice":  "zira",
+        "n":  6,
+        "file":  "zira-6.flac",
+        "duration":  3.075,
+        "text":  "I told your mother we would call her tonight."
+    },
+    {
+        "voice":  "mark",
+        "n":  0,
+        "file":  "mark-0.flac",
+        "duration":  3.09,
+        "text":  "The traffic on the bridge was terrible again today."
+    },
+    {
+        "voice":  "mark",
+        "n":  1,
+        "file":  "mark-1.flac",
+        "duration":  2.87,
+        "text":  "I finally fixed the gate in the back garden."
+    },
+    {
+        "voice":  "mark",
+        "n":  2,
+        "file":  "mark-2.flac",
+        "duration":  3.15,
+        "text":  "We could try the new pizza place near the station."
+    },
+    {
+        "voice":  "mark",
+        "n":  3,
+        "file":  "mark-3.flac",
+        "duration":  3.745,
+        "text":  "The game starts at seven, so we have plenty of time."
+    },
+    {
+        "voice":  "mark",
+        "n":  4,
+        "file":  "mark-4.flac",
+        "duration":  3.11,
+        "text":  "Grandma called and said she loves the photos."
+    },
+    {
+        "voice":  "mark",
+        "n":  5,
+        "file":  "mark-5.flac",
+        "duration":  3.19,
+        "text":  "The car needs new tyres before the winter trip."
+    },
+    {
+        "voice":  "mark",
+        "n":  6,
+        "file":  "mark-6.flac",
+        "duration":  2.855,
+        "text":  "I will pick up the kids from school tomorrow."
+    },
+    {
+        "voice":  "kid",
+        "n":  0,
+        "file":  "kid-0.flac",
+        "duration":  3.896,
+        "text":  "Can we go to the playground after lunch, please?"
+    },
+    {
+        "voice":  "kid",
+        "n":  1,
+        "file":  "kid-1.flac",
+        "duration":  3.081,
+        "text":  "I found a really big snail under the leaves."
+    },
+    {
+        "voice":  "kid",
+        "n":  2,
+        "file":  "kid-2.flac",
+        "duration":  3.481,
+        "text":  "Look at my drawing, it is a dragon with wings."
+    },
+    {
+        "voice":  "kid",
+        "n":  3,
+        "file":  "kid-3.flac",
+        "duration":  3.336,
+        "text":  "I want the red balloon, not the blue one."
+    },
+    {
+        "voice":  "kid",
+        "n":  4,
+        "file":  "kid-4.flac",
+        "duration":  2.925,
+        "text":  "Watch me jump all the way across the puddle."
+    },
+    {
+        "voice":  "kid",
+        "n":  5,
+        "file":  "kid-5.flac",
+        "duration":  3.424,
+        "text":  "My tooth is wobbly, do you want to see it?"
+    },
+    {
+        "voice":  "kid",
+        "n":  6,
+        "file":  "kid-6.flac",
+        "duration":  3.05,
+        "text":  "Can I have a turn with the camera after you?"
+    },
+    {
+        "voice":  "deep",
+        "n":  0,
+        "file":  "deep-0.flac",
+        "duration":  4.323,
+        "text":  "Excuse me, do you know which way the train station is?"
+    },
+    {
+        "voice":  "deep",
+        "n":  1,
+        "file":  "deep-1.flac",
+        "duration":  2.996,
+        "text":  "Thanks, have a good afternoon."
+    },
+    {
+        "voice":  "deep",
+        "n":  2,
+        "file":  "deep-2.flac",
+        "duration":  3.292,
+        "text":  "It has been a long time since I came down here."
+    },
+    {
+        "voice":  "deep",
+        "n":  3,
+        "file":  "deep-3.flac",
+        "duration":  3.132,
+        "text":  "The ferry leaves every half hour in the summer."
+    },
+    {
+        "voice":  "deep",
+        "n":  4,
+        "file":  "deep-4.flac",
+        "duration":  3.274,
+        "text":  "Sorry, I think you dropped your glove."
+    },
+    {
+        "voice":  "deep",
+        "n":  5,
+        "file":  "deep-5.flac",
+        "duration":  2.871,
+        "text":  "The view from the top of the hill is lovely."
+    },
+    {
+        "voice":  "deep",
+        "n":  6,
+        "file":  "deep-6.flac",
+        "duration":  3.802,
+        "text":  "I am waiting for my friend, she is always late."
+    }
+]

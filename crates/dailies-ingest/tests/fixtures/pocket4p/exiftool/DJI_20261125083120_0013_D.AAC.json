@@ -1,0 +1,17 @@
+[{
+  "SourceFile": "DCIM/DJI_001/DJI_20261125083120_0013_D.AAC",
+  "ExifTool:ExifToolVersion": 13.64,
+  "System:FileName": "DJI_20261125083120_0013_D.AAC",
+  "System:Directory": "DCIM/DJI_001",
+  "System:FileSize": 203557,
+  "System:FileModifyDate": "2026:11:24 16:31:27-08:00",
+  "System:FileAccessDate": "2026:11:24 17:26:16-08:00",
+  "System:FileCreateDate": "2026:11:24 16:56:46-08:00",
+  "System:FilePermissions": 100666,
+  "File:FileType": "AAC",
+  "File:FileTypeExtension": "AAC",
+  "File:MIMEType": "audio/aac",
+  "AAC:ProfileType": 1,
+  "AAC:SampleRate": 48000,
+  "AAC:Channels": 2
+}]

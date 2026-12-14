@@ -1,0 +1,135 @@
+/* The day's story under the timeline: events (when | what) and highlight cards. */
+.day-story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+.day-story__label {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-muted);
+}
+
+/* Events: the time range and clip count in a fixed column, so titles line up; the left
+   rule is the colour of the event's band on the timeline. */
+.day-story__events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.day-story__event {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 72ch);
+  gap: var(--space-1) var(--space-5);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-profile-dlog);
+}
+.day-story__when {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.day-story__time {
+  color: var(--color-text-muted);
+}
+.day-story__count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-faint);
+}
+.day-story__title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-normal);
+  user-select: text;
+}
+.day-story__summary {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+  user-select: text;
+}
+
+/* Highlights: the frame at the moment and the caption, three lines at most (the full
+   caption is the tooltip). */
+.day-story__highlights {
+  margin: 0 calc(-1 * var(--space-3));
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+.day-story__highlight {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  white-space: normal;
+}
+.day-story__highlight:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+}
+.day-story__highlight:hover .day-story__thumb,
+.day-story__highlight:focus-visible .day-story__thumb {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.day-story__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-media-well);
+}
+.day-story__at {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+}
+.day-story__caption {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+.day-story__caption--none {
+  color: var(--color-text-faint);
+}
+
+/* Narrow: the time range moves above the title. */
+@media (max-width: 640px) {
+  .day-story__event {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .day-story__when {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .day-story__highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

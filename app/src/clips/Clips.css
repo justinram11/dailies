@@ -1,0 +1,593 @@
+/* Clip multi-select (Library grid, search results, Recently deleted): the action bar, the
+   result toast, the delete dialog and the Recently deleted page (M8 design pass). */
+
+/* Action bar. In the Library and Recently deleted it is docked under the content (the last
+   flex child of the page), so it never covers a tile and showing it doesn't move the tiles
+   under the pointer: the scroll area just ends a little higher. In search it sits at the
+   bottom of the panel above its footer. */
+.clip-actions {
+  flex-shrink: 0;
+  container-type: inline-size;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+}
+.clip-dock {
+  position: relative;
+  z-index: 30;
+  flex: none;
+}
+/* The toast floats just above the dock (at the bottom of the page when nothing is
+   selected). */
+.clip-dock .clip-toast {
+  position: absolute;
+  left: var(--page-padding);
+  right: var(--page-padding);
+  bottom: calc(100% + var(--space-5));
+}
+.clip-dock .clip-actions {
+  display: flex;
+  /* The bar stays put at the bottom: a form opens above it. */
+  flex-direction: column-reverse;
+  border-top-color: var(--color-accent-border);
+  background: var(--color-surface-raised);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 35%);
+  animation: clip-dock-in var(--duration-normal) ease-out;
+}
+@keyframes clip-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.clip-actions__bar,
+.clip-actions__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-padding);
+}
+.clip-actions__form {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.clip-dock .clip-actions__form {
+  border-top: none;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+/* "5 selected ✕": one accent pill; ✕ clears the selection. */
+.clip-actions__sel {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  box-sizing: border-box;
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+.clip-actions__count {
+  padding: 0 var(--space-2) 0 var(--space-4);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+.clip-actions__clear,
+.clip-actions__clear:disabled {
+  min-height: 0;
+  width: 22px;
+  height: 22px;
+  margin-right: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: var(--font-size-xs);
+}
+.clip-actions__clear:hover:not(:disabled) {
+  background: rgb(76 157 255 / 24%);
+}
+.clip-actions__sep {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+}
+/* The mouse and key hint: only when the bar has room for it (the count's tooltip has it
+   too). It pushes Delete to the far end, away from the everyday actions. */
+.clip-actions__hint {
+  display: none;
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+.clip-actions__delete {
+  margin-left: auto;
+}
+.clip-actions__note + .clip-actions__delete {
+  margin-left: 0;
+}
+@container (min-width: 1480px) {
+  .clip-actions__hint {
+    display: inline;
+  }
+  .clip-actions__hint + .clip-actions__delete {
+    margin-left: 0;
+  }
+}
+/* Something the user should know about the selection (Recently deleted: no backup copy). */
+.clip-actions__note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--color-warn);
+}
+.clip-actions__delete .icon {
+  vertical-align: -2px;
+}
+.clip-actions__label {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+.clip-actions__stars {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+.clip-actions__stars .curation__star {
+  min-width: auto;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-md);
+  letter-spacing: -1px;
+}
+.clip-actions__chips {
+  margin: 0;
+}
+.clip-actions__progress {
+  flex: 1;
+  min-width: 160px;
+}
+.search__panel .clip-actions__bar,
+.search__panel .clip-actions__form {
+  padding: var(--space-3) var(--space-4);
+}
+
+/* The result of the last action, with Undo (the same toast as People's). */
+.clip-toast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--space-5);
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.clip-toast__box {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(720px, calc(100vw - 2 * var(--space-5)));
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-popover);
+  animation: clip-toast-in var(--duration-normal) ease-out;
+}
+@keyframes clip-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.clip-toast__box--error {
+  border-color: var(--color-error);
+  user-select: text;
+}
+.clip-toast__box--error .clip-toast__text {
+  color: var(--color-error);
+}
+.clip-toast__text {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--space-3);
+}
+
+/* Grid tiles: the selection box in the picture's corner. Shown on hover, on the current
+   tile while the grid has focus, and on every tile while anything is selected. */
+.clip-tile__check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
+  opacity: 0;
+}
+.clip-tile:hover .clip-tile__check,
+.library-grid:focus-visible .clip-tile--selected .clip-tile__check,
+.library-grid--selecting .clip-tile__check,
+.clip-tile__check:checked {
+  opacity: 1;
+}
+/* Room for the box: the badges move right while it shows. */
+.clip-tile:hover .clip-tile__badges,
+.library-grid--selecting .clip-tile__badges,
+.library-grid:focus-visible .clip-tile--selected .clip-tile__badges {
+  left: 32px;
+}
+/* Selected: the filled tick, an accent outline outside the picture and a tinted tile, so
+   nothing is drawn over the footage. */
+.library-grid .clip-tile--picked,
+.library-grid .clip-tile--picked:hover {
+  background: var(--color-accent-soft);
+  outline-color: var(--color-accent);
+}
+.clip-tile--picked .clip-tile__time {
+  color: var(--color-accent-strong);
+}
+/* While selecting, the current tile (where the keys act) that isn't selected is marked in
+   grey, so it can't be mistaken for a selected one. */
+.library-grid--selecting .clip-tile--selected:not(.clip-tile--picked),
+.library-grid--selecting .clip-tile--selected:not(.clip-tile--picked):hover {
+  background: var(--color-surface-raised);
+  outline-color: var(--color-text-faint);
+}
+.library-grid--selecting:focus-visible .clip-tile--selected:not(.clip-tile--picked) {
+  outline-color: var(--color-focus);
+}
+
+/* Search results: the box sits over the thumbnail's corner. */
+.moment-card__check {
+  position: absolute;
+  top: calc(var(--space-2) + 4px);
+  left: calc(var(--space-2) + 4px);
+  z-index: 1;
+  opacity: 0;
+}
+input.moment-card__check {
+  width: 18px;
+  height: 18px;
+}
+.moment-card:hover .moment-card__check,
+.moment-card--active .moment-card__check,
+.moment-card--selecting .moment-card__check,
+.moment-card__check:checked {
+  opacity: 1;
+}
+.search__results .moment-card--picked {
+  background: var(--color-accent-soft);
+}
+.search__results .moment-card--picked.moment-card--active {
+  background: rgb(76 157 255 / 24%);
+}
+.moment-card--picked .moment-card__thumb {
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* Delete dialog: one width whether or not the footage goes too, so ticking the box doesn't
+   make it jump; the red edge and the red rows arrive with the tick. */
+.dialog.clip-delete {
+  width: min(540px, calc(100vw - 2 * var(--space-5)));
+  border-top: 3px solid transparent;
+  transition: border-color var(--duration-normal);
+}
+.dialog.clip-delete.dialog--danger {
+  border-top-color: var(--color-error);
+}
+.clip-delete__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
+}
+.clip-delete__option:hover {
+  background: var(--color-surface-raised);
+}
+.clip-delete__option input {
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: var(--color-error);
+}
+.clip-delete__option--on,
+.clip-delete__option--on:hover {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+}
+.clip-delete__option-title {
+  display: block;
+  font-weight: var(--font-weight-medium);
+}
+.clip-delete__option-hint {
+  display: block;
+  font-size: var(--font-size-sm);
+}
+.clip-delete__facts {
+  user-select: text;
+}
+.clip-delete__gone b {
+  color: var(--color-error);
+}
+.clip-delete__checking {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+.clip-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: clip-spin 0.8s linear infinite;
+}
+@keyframes clip-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* The only-copy case: the loudest thing in the app. */
+.clip-delete__warn {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius-md);
+  background: var(--color-error-soft);
+}
+.dialog .clip-delete__warn p {
+  margin: var(--space-2) 0;
+}
+.dialog .clip-delete__warn .clip-delete__warn-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+.clip-delete__warn-lead {
+  font-weight: var(--font-weight-bold);
+}
+.clip-delete__list {
+  max-height: 132px;
+  overflow: auto;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-7);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  user-select: text;
+}
+.clip-delete__typed {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.clip-delete__phrase {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  user-select: text;
+}
+.clip-delete__typed input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-mono);
+}
+.clip-delete__typed input[aria-invalid="true"] {
+  border-color: var(--color-warn);
+}
+.clip-delete__skipped {
+  margin: var(--space-4) 0;
+}
+
+/* Recently deleted */
+.deleted {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.deleted__head {
+  padding: var(--space-4) var(--page-padding) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.deleted__head h1 {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--font-size-xl);
+}
+.deleted__head p {
+  margin: 0;
+}
+.deleted__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4) var(--page-padding) var(--space-8);
+}
+.deleted__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-1);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-text-muted);
+}
+.deleted__count {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-active);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+.deleted__hint {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+}
+.deleted__tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-tile-width), 1fr));
+  gap: var(--grid-gap);
+}
+.deleted__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+}
+.deleted__tile:hover {
+  background: var(--color-surface-raised);
+}
+.deleted__tile--picked,
+.deleted__tile--picked:hover {
+  background: var(--color-accent-soft);
+  outline-color: var(--color-accent);
+}
+.deleted__tile:has(.deleted__check:focus-visible) {
+  outline-color: var(--color-focus);
+}
+.deleted__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-media-well);
+}
+.deleted__media .deleted__check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
+}
+input.deleted__check:focus-visible {
+  outline: none;
+}
+.deleted__row input.deleted__check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-text-faint);
+  background-color: transparent;
+  box-shadow: none;
+}
+.deleted__row input.deleted__check:checked {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+.deleted__row:has(.deleted__check:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.deleted__tile--picked .deleted__name,
+.deleted__row--picked .deleted__name {
+  color: var(--color-accent-strong);
+}
+.deleted__name {
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+}
+.deleted__meta {
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-xs);
+}
+.deleted__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.deleted__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+}
+.deleted__row + .deleted__row {
+  border-top: 1px solid var(--color-border);
+}
+.deleted__row:hover {
+  background: var(--color-surface-raised);
+}
+.deleted__row--picked,
+.deleted__row--picked:hover {
+  background: var(--color-accent-soft);
+}
+.deleted__row .deleted__name,
+.deleted__row .deleted__meta {
+  padding: 0;
+}
+.deleted__row .deleted__name {
+  min-width: 10em;
+}
+.deleted__backup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+}
+.deleted__backup--ok {
+  color: var(--color-ok);
+}
+.deleted__backup--none {
+  color: var(--color-warn);
+}
+
+/* Import results: previously deleted clips skipped (a .callout). */
+.ingest__skipped {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  max-width: 760px;
+}
+.ingest__skipped-title {
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 640px) {
+  .deleted__backup {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-dock .clip-actions,
+  .clip-toast__box {
+    animation: none;
+  }
+}

@@ -1,0 +1,883 @@
+/* People (P6-T4, M5 design pass): the People page, person pages, faces, questions, dialogs.
+   Existing tokens only (phase-3-ui-notes.md). Order on the page is the hierarchy: questions
+   that need an answer (accent), named people, unnamed faces and voices, then history. */
+.people {
+  overflow: auto;
+  padding: var(--space-5) var(--page-padding) var(--space-8);
+}
+.people > * {
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+.people__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+}
+.people__head h1 {
+  margin: 0;
+}
+.people__head .muted {
+  font-size: var(--font-size-sm);
+}
+.people__section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.people__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+.people__section-head .people__label {
+  margin: 0;
+}
+.people__section-note {
+  margin: 0 0 var(--space-4);
+  max-width: 76ch;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.people__section-head .people__section-note {
+  margin: 0;
+}
+.people__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.people__count {
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+/* Questions: the one section that asks for something, so the only one in the accent. */
+.people__section--ask {
+  border-top-color: transparent;
+  padding-top: 0;
+}
+.people__section--ask .people__label {
+  color: var(--color-accent-strong);
+}
+.people__section--ask .people__count {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+.people__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.people__toggle:hover {
+  color: var(--color-text);
+}
+.people__empty {
+  min-height: 280px;
+}
+.people__section .empty-state__hint {
+  max-width: 64ch;
+  color: var(--color-text-muted);
+}
+
+/* The last action, with Undo: pinned to the bottom of the scrolling page so it is in view
+   wherever the action was taken. */
+.people__toast {
+  position: sticky;
+  bottom: var(--space-5);
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.people__status {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(640px, 100%);
+  margin: var(--space-5) 0 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-popover);
+  animation: people-toast-in var(--duration-normal) ease-out;
+}
+.people__status--error {
+  border-color: var(--color-error);
+  user-select: text;
+}
+.people__status--error .people__status-text {
+  color: var(--color-error);
+}
+.people__status-text {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--space-3);
+}
+@keyframes people-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.people__foot {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-sm);
+}
+.people__notice {
+  margin-top: var(--space-7);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-faint);
+}
+.people__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: var(--space-4);
+}
+.people__grid--people {
+  grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+}
+.people__loading {
+  margin-top: var(--space-6);
+}
+.people__skeleton {
+  height: 168px;
+  border-radius: var(--radius-lg);
+}
+
+/* Buttons: one accent-tinted action per decision, quiet ones for the ways out. */
+.button--primary:not(:disabled) {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-strong);
+}
+.button--primary:hover:not(:disabled) {
+  background: rgb(76 157 255 / 24%);
+}
+.button--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+.button--quiet:disabled {
+  border-color: transparent;
+}
+.button--quiet:hover:not(:disabled) {
+  color: var(--color-text);
+}
+.button--danger:not(:disabled) {
+  color: var(--color-error);
+}
+.button--danger:hover:not(:disabled) {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+.button--danger-solid:not(:disabled) {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-bg);
+  font-weight: var(--font-weight-bold);
+}
+.button--danger-solid:hover:not(:disabled),
+.button--danger-solid:active:not(:disabled) {
+  background: var(--color-error);
+  filter: brightness(1.1);
+}
+
+/* Faces: always a square; crops are cover-fitted, never stretched. */
+.face {
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-media-well);
+}
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.face--suspect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--color-warn);
+  border-radius: inherit;
+}
+.face--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Person cards */
+.person-card {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  white-space: normal;
+  text-align: center;
+}
+.person-card:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+.person-card > .face {
+  margin-bottom: var(--space-3);
+}
+.person-card__name {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-2);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+.person-card__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unnamed groups */
+.group-card {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.group-card--voice {
+  align-self: start;
+}
+.group-card__mosaic {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  display: grid;
+  grid-template-columns: 96px 46px 46px;
+  grid-template-rows: 46px 46px;
+  gap: var(--space-2);
+  align-content: start;
+}
+.group-card__mosaic[data-n="1"] {
+  grid-template-columns: 96px;
+}
+.group-card__mosaic[data-n="2"],
+.group-card__mosaic[data-n="3"] {
+  grid-template-columns: 96px 46px;
+}
+.group-card__mosaic:hover:not(:disabled) {
+  background: transparent;
+}
+.group-card__mosaic:hover .face {
+  filter: brightness(1.12);
+}
+.group-card__mosaic > .face:first-child {
+  grid-row: span 2;
+}
+.group-card__more {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-scrim);
+  color: var(--color-text-on-media);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.group-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.group-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.group-card__suggest {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+.group-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  font-size: var(--font-size-sm);
+}
+.group-card__actions select {
+  max-width: 100%;
+  color: var(--color-text-muted);
+}
+.group-card__actions .button--quiet {
+  padding: 0 var(--space-3);
+}
+.name-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.name-form input {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Questions */
+.question {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent-border);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.question:last-child {
+  margin-bottom: 0;
+}
+.question--conflict {
+  border-color: var(--color-warn);
+  box-shadow: inset 3px 0 0 var(--color-warn);
+}
+.question > .face {
+  grid-row: span 2;
+}
+.question__glyph {
+  width: 56px;
+  height: 56px;
+}
+.question__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 76ch;
+}
+.question__text b {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+.question__actions {
+  grid-column: 2;
+  align-items: center;
+}
+.question__actions input {
+  flex: 0 1 200px;
+}
+.question__actions .people__play {
+  margin-right: var(--space-3);
+}
+.link-button {
+  align-self: flex-start;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-accent-strong);
+  font-size: var(--font-size-sm);
+}
+.link-button:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+}
+.people__play {
+  font-size: var(--font-size-sm);
+}
+.people__play[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
+}
+
+/* History */
+.people__history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.people__history li {
+  display: grid;
+  grid-template-columns: 1fr auto 64px;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--control-height);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+.people__history li:last-child {
+  border-bottom: none;
+}
+.people__history li > :last-child {
+  justify-self: end;
+}
+.people__history li.is-undone > span:first-child {
+  color: var(--color-text-faint);
+  text-decoration: line-through;
+}
+
+/* Person page */
+.person__nav {
+  margin-bottom: var(--space-4);
+}
+.person__nav button {
+  margin-left: calc(-1 * var(--space-4));
+}
+.person__head {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+.person__title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+.person__title h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+}
+.person__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+/* Rename is the everyday action; Forget sits beside it but stays quiet until hovered. */
+.person__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+.person__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: var(--radius-pill);
+}
+.person__day + .person__day {
+  margin-top: var(--space-5);
+}
+.person__date {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+.person__appearances,
+.person__faces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.appearance {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+}
+.appearance:hover,
+.appearance:focus-within {
+  background: var(--color-surface);
+}
+.appearance__face {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  line-height: 0;
+}
+.appearance__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+}
+.appearance__clip {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+.appearance__clip:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+}
+.appearance__ranges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.range {
+  min-height: 20px;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-pill);
+}
+.range--heard {
+  border-style: dashed;
+}
+.person__faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 88px);
+  gap: var(--space-4);
+}
+.face-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+.face-pick > button:first-child {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  line-height: 0;
+}
+.face-pick > button:first-child:hover .face {
+  filter: brightness(1.12);
+}
+.face-pick__action {
+  min-height: 22px;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-xs);
+}
+.face-pick__action.button--quiet:hover:not(:disabled) {
+  color: var(--color-error);
+  background: var(--color-error-soft);
+}
+
+/* Dialogs */
+.dialog-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-overlay);
+}
+.dialog {
+  box-sizing: border-box;
+  width: min(720px, calc(100vw - 2 * var(--space-5)));
+  max-height: 84vh;
+  overflow: auto;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+.dialog h2 {
+  margin: 0;
+}
+.dialog > h2 {
+  margin-bottom: var(--space-4);
+}
+.dialog p {
+  margin: var(--space-3) 0;
+}
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Forgetting is the one thing here that can't be undone: narrower, a red edge, the
+   consequences spelled out, Cancel focused first and a filled red confirm. */
+.dialog--danger {
+  width: min(500px, calc(100vw - 2 * var(--space-5)));
+  border-top: 3px solid var(--color-error);
+}
+.dialog__lead {
+  font-weight: var(--font-weight-medium);
+}
+.dialog__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: var(--font-size-sm);
+}
+.dialog__facts dt {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+.dialog__facts dd {
+  margin: 0;
+}
+.dialog__option {
+  color: var(--color-text);
+}
+.dialog__faces {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.pick {
+  position: relative;
+  display: inline-block;
+  border-radius: var(--radius-md);
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  line-height: 0;
+  cursor: pointer;
+}
+.pick input {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+}
+.pick input:focus-visible {
+  outline: none;
+}
+.pick:has(input:focus-visible) {
+  outline-color: var(--color-focus);
+}
+.pick--on,
+.pick--on:has(input:focus-visible) {
+  outline-color: var(--color-error);
+}
+.pick--on .face {
+  opacity: 0.55;
+}
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.dialog__count {
+  margin-right: auto;
+  align-self: center;
+  font-size: var(--font-size-sm);
+}
+
+/* Detail panel: who is in the clip */
+.cast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.cast__row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.cast--unnamed {
+  gap: var(--space-3);
+}
+.cast--unnamed .cast__row {
+  align-items: center;
+}
+.cast__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.cast__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+.panel-section .cast__sub {
+  margin: var(--space-4) 0 var(--space-3);
+  font-size: var(--font-size-sm);
+}
+.panel-section .cast__sub:first-of-type {
+  margin-top: 0;
+}
+.cast__name {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+}
+.cast__name:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .group-card {
+    flex-direction: column;
+  }
+  .person__head {
+    flex-direction: column;
+  }
+  .person__actions {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+  .question {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .question > .face {
+    grid-row: auto;
+  }
+  .question__actions {
+    grid-column: 1;
+  }
+  .people__history li {
+    grid-template-columns: 1fr auto;
+  }
+  .people__history li > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .people__status {
+    animation: none;
+  }
+}
+
+/* Face multi-select (group dialog, person page) */
+.select-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+  font-size: var(--font-size-sm);
+}
+.select-bar__count {
+  min-width: 9em;
+  color: var(--color-text-muted);
+}
+.select-bar__actions {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+.select-bar__hint {
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+}
+.person__faces .pick--on,
+.person__faces .pick--on:has(input:focus-visible) {
+  outline-color: var(--color-accent);
+}
+.person__faces .pick--on .face {
+  opacity: 1;
+}
+.dialog__result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  font-size: var(--font-size-sm);
+}
+.dialog__result--error {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}

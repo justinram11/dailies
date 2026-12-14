@@ -1,0 +1,50 @@
+# Build output
+/target/
+**/target/
+app/dist/
+app/dist-mobile/
+app/src-tauri/gen/schemas/
+node_modules/
+*.tsbuildinfo
+
+# Model weights (live in <library>/models, never in the repo)
+*.gguf
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+/models/
+
+# Python spike environments
+.venv/
+venv/
+*-venv/
+__pycache__/
+*.pyc
+
+# Library data (the library lives outside the repo; never commit one)
+**/DailiesLibrary/
+/library/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local env
+.env
+.env.*
+
+# Installer staging (scripts/fetch-sidecars.ps1, scripts/build-installer.ps1); never committed
+app/src-tauri/sidecars/
+app/src-tauri/sidecars-bin/
+
+# Claude Code local settings
+.claude/

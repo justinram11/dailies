@@ -1,0 +1,239 @@
+/* Import indicator in the top bar (ImportIndicator.tsx): a chip on every page, a popover
+   with the details. Tokens only; the chip sits at the right end of the bar. */
+.import-ind {
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex: none; /* the search field and the preview note give way, not the chip */
+  margin-left: auto;
+}
+/* The preview note already pushes to the right; the chip sits right after it. */
+.app__note ~ .import-ind {
+  margin-left: 0;
+}
+
+.import-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 460px;
+  height: var(--control-height);
+  min-height: 0;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.import-chip:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+.import-chip[aria-expanded="true"] {
+  border-color: var(--color-accent-border);
+}
+.import-chip--accent {
+  border-color: var(--color-accent-border);
+}
+.import-chip--ok .icon {
+  color: var(--color-ok);
+}
+.import-chip--warn {
+  border-color: var(--color-warn);
+}
+.import-chip--warn .icon {
+  color: var(--color-warn);
+}
+.import-chip--error {
+  border-color: var(--color-error);
+}
+.import-chip--error .icon {
+  color: var(--color-error);
+}
+.import-chip__source {
+  flex: none;
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+.import-chip__long,
+.import-chip__short {
+  color: var(--color-text-muted);
+}
+.import-chip__long {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.import-chip--ok .import-chip__long,
+.import-chip--ok .import-chip__short {
+  color: var(--color-ok);
+}
+.import-chip--warn .import-chip__long,
+.import-chip--warn .import-chip__short {
+  color: var(--color-warn);
+}
+.import-chip--error .import-chip__long,
+.import-chip--error .import-chip__short {
+  color: var(--color-error);
+}
+.import-chip__short {
+  display: none;
+}
+.import-chip__extra {
+  color: var(--color-text-faint);
+  font-weight: var(--font-weight-normal);
+}
+/* Bytes copied, as a hairline along the bottom of the chip. */
+.import-chip__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-surface-active);
+}
+.import-chip__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width var(--duration-normal) linear;
+}
+.import-chip__spinner {
+  flex: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: import-spin 0.8s linear infinite;
+}
+@keyframes import-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .import-chip__spinner {
+    animation: none;
+    border-color: var(--color-accent);
+  }
+}
+
+.import-pop {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  right: 0;
+  z-index: 30;
+  width: min(360px, calc(100vw - 2 * var(--page-padding)));
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+.import-pop__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.import-pop__head .icon {
+  color: var(--color-text-muted);
+}
+.import-pop__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+.import-pop__lead {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+.import-pop__lead strong {
+  color: var(--color-text);
+}
+.import-pop__lead--error {
+  color: var(--color-error);
+}
+.import-pop .meter {
+  margin-bottom: var(--space-4);
+}
+.import-pop__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+.import-pop__facts dt {
+  color: var(--color-text-faint);
+}
+.import-pop__facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.import-pop__file {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.import-pop__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* A narrower window: the chip keeps the source and a short state, and the preview's note
+   makes room for it. */
+@media (max-width: 1080px) {
+  .import-chip__long,
+  .import-chip__extra {
+    display: none;
+  }
+  .import-chip__short {
+    display: inline;
+  }
+  .app__bar:has(.import-chip) .app__note {
+    display: none;
+  }
+}
+/* Below 900 px the bar is tight: the chip drops the source (in its label and popover) and
+   the search field its Ctrl K hint, so the field stays usable. */
+@media (max-width: 900px) {
+  .import-chip__source {
+    display: none;
+  }
+  .app__bar:has(.import-chip) .search__kbd {
+    display: none;
+  }
+}
+/* Phone width: the tabs don't fit the bar, so the chip moves next to the app name (where it
+   can't be pushed out of view) with just the glyph and the short state; the details open
+   as a sheet under the bar. */
+@media (max-width: 640px) {
+  .import-ind {
+    order: -1;
+    margin-left: 0;
+  }
+  .app__name {
+    order: -2;
+  }
+  .import-chip {
+    padding: 0 var(--space-3);
+  }
+  .import-pop {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-2));
+    left: var(--page-padding);
+    right: var(--page-padding);
+    width: auto;
+  }
+}

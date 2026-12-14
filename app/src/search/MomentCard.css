@@ -1,0 +1,161 @@
+/* A search result: thumbnail at the hit, snippet, who/when/which clip, quiet tags. */
+.moment-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+/* One state for pointer and keyboard: the row Enter would open. */
+.moment-card--active {
+  background: var(--color-surface-hover);
+}
+.moment-card--active .moment-card__thumb {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.moment-card__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-media-well);
+}
+.moment-card__tc {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+}
+.moment-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.moment-card__snippet {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+}
+/* A scene caption as the main text (a visual match): a description, not a quote, so it is
+   one step quieter than what was said; the matched words keep the same mark. */
+.moment-card__snippet--seen {
+  color: var(--color-text-muted);
+}
+/* The scene caption under what was said (both matched): one line behind the "seen" eye. */
+.moment-card__caption {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.moment-card__caption .moment-card__why-icon {
+  margin-right: var(--space-2);
+  vertical-align: -2px;
+  color: var(--color-text-faint);
+}
+.moment-card__caption mark {
+  background: none;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+/* Why it matched: the first tags, a glyph and a word, a little stronger than the rest. */
+.moment-card__tag--why {
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+.moment-card__why-icon {
+  flex-shrink: 0;
+}
+.moment-card__snippet--none {
+  color: var(--color-text-faint);
+}
+.moment-card__snippet mark {
+  margin: 0 -1px;
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-weight: var(--font-weight-bold);
+}
+.moment-card__meta {
+  display: flex;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.moment-card__who {
+  flex-shrink: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+.moment-card__when {
+  flex-shrink: 0;
+}
+.moment-card__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-faint);
+}
+/* Tags are plain words, not boxes: the snippet is the content; only the warning has colour. */
+.moment-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  font-size: var(--font-size-xs);
+  line-height: 16px;
+  color: var(--color-text-faint);
+}
+.moment-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.moment-card__tag--warn {
+  color: var(--color-warn);
+}
+.moment-card__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-profile-unknown);
+}
+.moment-card__dot--dlog {
+  background: var(--color-profile-dlog);
+}
+.moment-card__dot--dlog2 {
+  background: var(--color-profile-dlog2);
+}
+.moment-card__dot--hlg {
+  background: var(--color-profile-hlg);
+}
+.moment-card__dot--rec709 {
+  background: var(--color-profile-rec709);
+}
+
+@media (max-width: 520px) {
+  .moment-card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+  }
+  /* The file name is the first thing to go. */
+  .moment-card__name {
+    display: none;
+  }
+}
