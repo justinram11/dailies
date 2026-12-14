@@ -8,9 +8,9 @@ Everything runs **on your own computer**. Your videos aren't uploaded anywhere u
 
 The name comes from film-making: *dailies* are the raw footage from a day of shooting, watched that same evening.
 
-![The library: every clip, grouped by day](docs/images/library.png)
+![The library: every clip, grouped by day](docs/images/library.jpg)
 
-> All screenshots in this README use made-up sample data.
+> The screenshots show a demo library of 16 clips of the author, processed by Dailies on his own computer. The People screenshot uses made-up sample data.
 
 ---
 
@@ -30,27 +30,27 @@ Once the clips are copied, Dailies works through them in the background with AI 
 - **Scene descriptions**: a sentence or two about what's happening in each shot
 - **Day stories**: each day split into events (*"Walk along the harbour"*, *"Dinner at the fish restaurant"*) with a short summary
 
-![A day, split into events, with highlights](docs/images/days.png)
+![A day with its story and events, written by Dailies](docs/images/days.png)
 
 ### 3. Finds any moment
 
 Type what you remember into the search bar. Dailies searches what was **said**, what was **seen** and **who** was there, and takes you straight to that second of the clip.
 
-![Search results for "sunset at the harbour"](docs/images/search.png)
+![Search results for "walking down a street with a microphone"](docs/images/search.jpg)
 
-You can narrow a search with a person (`with:Ana`), a tag (`tag:beach`), a date (`last saturday`) or slow motion.
+You can narrow a search with a person (`with:Justin`), a tag (`tag:beach`), a date (`last saturday`) or slow motion.
 
 ### 4. Shows everything about a clip
 
 Play it with the right colour look for your camera, read the transcript, jump to any scene, rate it, tag it, and see all its camera settings.
 
-![A clip with its transcript, scenes and details](docs/images/clip.png)
+![A clip with its transcript, scene descriptions and who is in it](docs/images/clip.jpg)
 
 ### 5. Knows your people
 
 Name a face once and Dailies finds that person in every clip. It asks short questions when it isn't sure, like *"Are this face and this voice the same person?"*.
 
-![The People page](docs/images/people.png)
+![The People page (sample data)](docs/images/people.png)
 
 ### 6. Helps you make videos
 

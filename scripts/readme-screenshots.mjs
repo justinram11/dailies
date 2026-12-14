@@ -1,9 +1,16 @@
-// Takes the README screenshots from the browser preview (synthetic data, no footage).
+// Takes the README screenshots.
 //
+// From the browser preview (synthetic data, no footage):
 //   pnpm -C app dev                                  # in one terminal (http://127.0.0.1:1420)
-//   node scripts/readme-screenshots.mjs [browser.exe] # in another
+//   node scripts/readme-screenshots.mjs [browser.exe] # in another (needs Edge or Chrome)
 //
-// Needs Microsoft Edge or Google Chrome. Writes PNGs to docs/images/.
+// From the real app on a demo library (WebView2 with a debugging port):
+//   $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9333"
+//   $env:DAILIES_CONFIG_DIR = "<demo config dir>"; pnpm -C app tauri dev
+//   $env:DAILIES_CDP_PORT = "9333"; node scripts/readme-screenshots.mjs
+//
+// DAILIES_SEARCH_QUERY / DAILIES_CLIP_QUERY pick the searches for the search and clip shots.
+// Writes PNGs to docs/images/ (the README uses JPEG copies of the photo-heavy ones).
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, mkdtempSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,6 +20,9 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "docs", "images");
 const base = process.env.DAILIES_PREVIEW_URL ?? "http://127.0.0.1:1420/";
+const attach = process.env.DAILIES_CDP_PORT;
+const searchQuery = process.env.DAILIES_SEARCH_QUERY ?? "sunset at the harbour";
+const clipQuery = process.env.DAILIES_CLIP_QUERY ?? "walk down to the harbour";
 const candidates = [
   process.argv[2],
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -20,22 +30,23 @@ const candidates = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/usr/bin/google-chrome",
 ].filter(Boolean);
-const browserExe = candidates.find((p) => existsSync(p));
-if (!browserExe) throw new Error("no Edge or Chrome found; pass its path");
+const browserExe = attach ? null : candidates.find((p) => existsSync(p));
+if (!attach && !browserExe) throw new Error("no Edge or Chrome found; pass its path");
 
 const W = 1440;
 const H = 900;
-const port = 9333;
-const profile = mkdtempSync(join(tmpdir(), "dailies-shots-"));
-const browser = spawn(browserExe, [
-  "--headless=new",
-  `--remote-debugging-port=${port}`,
-  `--user-data-dir=${profile}`,
-  `--window-size=${W},${H}`,
-  "--hide-scrollbars",
-  "--force-dark-mode",
-  "about:blank",
-]);
+const port = attach ? Number(attach) : 9333;
+const browser = attach
+  ? null
+  : spawn(browserExe, [
+      "--headless=new",
+      `--remote-debugging-port=${port}`,
+      `--user-data-dir=${mkdtempSync(join(tmpdir(), "dailies-shots-"))}`,
+      `--window-size=${W},${H}`,
+      "--hide-scrollbars",
+      "--force-dark-mode",
+      "about:blank",
+    ]);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -90,8 +101,9 @@ const click = (selector, text) =>
   })()`);
 
 async function open() {
-  await send("Page.navigate", { url: base });
-  await sleep(2500);
+  if (attach) await send("Page.reload", { ignoreCache: false });
+  else await send("Page.navigate", { url: base });
+  await sleep(attach ? 4000 : 2500);
 }
 
 async function shot(name) {
@@ -120,12 +132,12 @@ const shots = [
   [
     "clip",
     async () => {
-      await search("walk down to the harbour");
+      await search(clipQuery);
       await sleep(1500);
       await evaluate(`document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))`);
     },
   ],
-  ["search", async () => search("sunset at the harbour")],
+  ["search", async () => search(searchQuery)],
   ["people", async () => click("nav button", "People")],
   ["sequences", async () => click("nav button", "Sequences")],
 ];
@@ -136,5 +148,6 @@ for (const [name, act] of shots) {
   await shot(name);
 }
 
+await send("Emulation.clearDeviceMetricsOverride");
 ws.close();
-browser.kill();
+browser?.kill();
