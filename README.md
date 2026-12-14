@@ -86,8 +86,8 @@ Dailies can copy your original clips and your library to **your own Google Drive
 
 ## Install
 
-1. Download the latest installer from the [Releases](../../releases) page. Until the first release is out, [build it yourself](#build-from-source).
-2. Run `Dailies_x.y.z_x64-setup.exe`.
+1. Download `Dailies_x.y.z_x64-setup.exe` from the [Releases](https://github.com/justinram11/dailies/releases/latest) page.
+2. Run it. It installs just for you (no admin rights needed). The installer isn't code-signed yet, so Windows may say "Windows protected your PC": click **More info**, then **Run anyway**.
 3. Open Dailies. The first-run guide asks where to keep your library and which AI models to download. You can skip any model and add it later in **Settings**.
 
 **Colour LUTs (optional, for DJI D-Log footage):** download DJI's free LUTs for your camera from DJI's website and put the `.cube` files in your library's `luts` folder. Dailies uses them to show log footage in normal colour.
