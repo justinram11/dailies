@@ -11,7 +11,7 @@
 #    bundle settings live there so a plain `cargo build` never needs the sidecars).
 #
 # The installer is NOT code-signed (no certificate): SmartScreen warns on first run, and a
-# PC with Smart App Control on blocks it. See docs/plan/phase-10-polish.md.
+# PC with Smart App Control on blocks it.
 param([switch]$SkipFetch)
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path "$PSScriptRoot\.."

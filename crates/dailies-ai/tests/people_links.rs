@@ -297,7 +297,14 @@ async fn faces_people_and_links() {
     // Name Nora once: every Nora face is named (also the low-quality one, by its cluster),
     // the photo, the stranger and the tiny face are not.
     let named = people
-        .name_face_cluster(&db, cm, PersonTarget::New { name: "Nora".into() }, Actor::Ui)
+        .name_face_cluster(
+            &db,
+            cm,
+            PersonTarget::New {
+                name: "Nora".into(),
+            },
+            Actor::Ui,
+        )
         .await
         .unwrap();
     let mia_id = named.person_id.unwrap();
@@ -860,7 +867,14 @@ async fn confirming_a_face_sticks_even_beside_another_face_of_them() {
     }
     let cm = cluster_of(&db, nora[0]).await.unwrap();
     let mia_id = people
-        .name_face_cluster(&db, cm, PersonTarget::New { name: "Nora".into() }, Actor::Ui)
+        .name_face_cluster(
+            &db,
+            cm,
+            PersonTarget::New {
+                name: "Nora".into(),
+            },
+            Actor::Ui,
+        )
         .await
         .unwrap()
         .person_id

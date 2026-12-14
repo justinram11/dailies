@@ -842,6 +842,12 @@ pub fn load_or_create_api_token(dir: &Path) -> Result<String, ConfigError> {
         Ok(_) | Err(_) => {
             let token = fsutil::random_token();
             fsutil::write_atomic(&path, token.as_bytes()).map_err(io_err(&path))?;
+            // Owner-only on Unix, so other users of the machine can't read the token.
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600));
+            }
             Ok(token)
         }
     }

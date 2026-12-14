@@ -77,8 +77,7 @@ async fn real_models_eval_and_latency() {
     let file = std::env::var_os("DAILIES_SEARCH_EVAL_QUERIES")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("../dailies-search/eval/example.toml")
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../dailies-search/eval/example.toml")
         });
     let set = eval::load(&file).unwrap();
     let keyword = eval::run(&Engine::keyword(), &db, &set, 5, true)

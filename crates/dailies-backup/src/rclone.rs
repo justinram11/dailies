@@ -201,8 +201,8 @@ impl Rclone {
         cmd.arg("--config")
             .arg(&self.opts.config_path)
             .args(["rcd", "--rc-addr", "127.0.0.1:0", "--rc-user", &user])
-            .arg("--rc-pass")
-            .arg(&pass)
+            // In the environment, not on the command line, where `ps` would show it.
+            .env("RCLONE_RC_PASS", &pass)
             .args([
                 "--rc-job-expire-duration",
                 "1h",

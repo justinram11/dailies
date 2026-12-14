@@ -474,7 +474,9 @@ async fn plant_faces(site: &Site, clips: &[&str]) -> Vec<(String, Option<String>
         .name_face_cluster(
             &site.db,
             mia_cluster,
-            PersonTarget::New { name: "Nora".into() },
+            PersonTarget::New {
+                name: "Nora".into(),
+            },
             Actor::Ui,
         )
         .await
@@ -502,7 +504,9 @@ async fn plant_faces(site: &Site, clips: &[&str]) -> Vec<(String, Option<String>
     .await
     .unwrap();
     assert_eq!(
-        who.iter().filter(|w| w.1.as_deref() == Some("Nora")).count(),
+        who.iter()
+            .filter(|w| w.1.as_deref() == Some("Nora"))
+            .count(),
         clips.len()
     );
     assert!(
